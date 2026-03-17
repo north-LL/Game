@@ -1,0 +1,666 @@
+import random
+import sys
+import time
+
+#Global Variables
+item = False
+spoken = False
+comp = False
+
+#Leave game/Restart screen
+def start():
+    option = input('Would you like to travel across the stars? (Y/N)')
+    option = option.upper()
+    if option == 'N' or option == 'NO':
+        sys.exit
+    time.sleep(1)
+    return option
+
+#Continue playing
+def game1(option):
+    if option == 'Y' or option == 'YES':
+        game2()
+
+#Planets menu
+def game2():
+    print('')
+    print('Earth (Current Location) ')
+    print('Saturn                   ')
+    print('Uranus                   ')
+    print('Mercury                  ')
+    print('Venus                    ')
+    print('Mars                     ')
+    print('Jupiter                  ')
+    print('Neptune                  ')
+    print('Quit?                    ')
+    print('')
+    planet = input('What planet would you like to explore?')
+    planet = planet.upper()
+    time.sleep(1)
+    if planet == 'EARTH':
+        print('This is the planet you are currently on.')
+        time.sleep(1)
+        print('please choose another planet.')
+        time.sleep(1)
+        game2()
+    elif planet == 'SUN':
+        print('Really?')
+        time.sleep(1)
+        print('This isnt a planet its a star and its uninhabitable!')
+        time.sleep(1)
+        print('Please choose a real planet.')
+        time.sleep(1)
+        game2()
+    elif planet == 'PLUTO':
+        print('Really?')
+        time.sleep(1)
+        print('This is a dwarf planet...')
+        time.sleep(1)
+        print('Please choose a real planet.')
+        time.sleep(1)
+        game2()
+    elif planet == 'SATURN':
+        saturn()
+    elif planet == 'URANUS':
+        print('Haha, very funny...')
+        time.sleep(1)
+        print('Please choose a real planet.')
+        time.sleep(1)
+        game2()
+    elif planet == 'MERCURY':
+        mercury()
+    elif planet == 'VENUS':
+        venus()
+    elif planet == 'MARS':
+        mars()
+    elif planet == 'JUPITER':
+        jupiter()
+    elif planet == 'NEPTUNE':
+        neptune()
+    elif planet == 'QUIT':
+        sys.exit
+    else:
+        print('Please choose a planet.')
+        time.sleep(1)
+        game2()
+
+def saturn():
+    global spoken
+    global item
+    global comp
+    print('')
+    print('You have Crash Landed on saturn...')
+    time.sleep(1)
+    print('You have to find components to fix your ship!')
+    time.sleep(1)
+    direction = input('What direction shall you head? (N/E/S/W)')
+    direction = direction.upper()
+    if direction == 'N' or direction == 'North':
+        print('')
+        print('You have found a strange alien!')
+        time.sleep(1)
+        print('')
+        print('He wants to? trade...')
+        time.sleep(1)
+        print('')
+        print('1 shiny space rock for ship components.')
+        time.sleep(1)
+        spoken = True
+        if item == True:
+            print('')
+            print('You have traded one shiny space rock for ship components!')
+            comp = True
+            time.sleep(1)
+            print('You begin to wonder the use the strange alien has for the rock...')
+            time.sleep(1)
+            print('He dissapeared?')
+            time.sleep(1)
+            print('...')
+            time.sleep(1)
+            saturn()
+        else:
+            print('')
+            print('you question how you can understand him then walk away...')
+            time.sleep(1)
+            saturn()
+    if direction == 'E' or direction == 'EAST':
+        print('')
+        print('You have found a crater!')
+        time.sleep(1)
+        print('You inspect the crater wasting hours of your time...')
+        time.sleep(1)
+        saturn()
+    if direction == 'S' or direction == 'SOUTH':
+        print('')
+        print('You stumble upon a deceased vintage astronaut.')
+        time.sleep(1)
+        print('He appears to have been clutching a shiny space rock in his final moments.')
+        time.sleep(1)
+        if spoken == True:
+            print('')
+            print('You snatch the shiny space rock from the corpse and move on mearily about your day.')
+            item = True
+            time.sleep(1)
+            saturn()
+        else:
+            print('You move on, No need for a shiny space rock anyways...')
+            time.sleep(1)
+            saturn()
+    if direction == 'W' or direction == 'WEST':
+        if comp == True:
+            print('')
+            print('You have stumbled upon another more salvagble ship however it will only last for one use.')
+            choice = input('Return home? (Y/N)')
+            choice = choice.upper()
+            if choice == 'Y' or choice == 'YES':
+                print('')
+                print('Well done you have succesfully returned to earth.')
+                time.sleep(1)
+                print('However its been 50 years since you have been gone...')
+                time.sleep(1)
+                print('After landing you are picked up by the IRS.')
+                time.sleep(1)
+                print('You live out the rest of your life in prison due to unpaid taxes...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+            elif choice == 'N' or choice == 'NO':
+                print('')
+                print('You decide one near death experience isnt enough and decide to set out for the closest planet.')
+                time.sleep(1)
+                print('However you must of miscalculated the amount of fuel left in the ship...')
+                time.sleep(1)
+                print('You are stranded in deep space...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+        else:
+            print('')
+            print('You find nothing of use...')
+            time.sleep(1)
+            saturn()
+
+def mercury():
+    global spoken
+    global item
+    global comp
+    print('')
+    print('You have Crash Landed on mercury...')
+    time.sleep(1)
+    print('You have to find components to fix your ship!')
+    time.sleep(1)
+    direction = input('What direction shall you head? (N/E/S/W)')
+    direction = direction.upper()
+    if direction == 'N' or direction == 'North':
+        print('')
+        print('You have found a strange alien!')
+        time.sleep(1)
+        print('')
+        print('He wants to? trade...')
+        time.sleep(1)
+        print('')
+        print('1 shiny space rock for ship components.')
+        time.sleep(1)
+        spoken = True
+        if item == True:
+            print('')
+            print('You have traded one shiny space rock for ship components!')
+            comp = True
+            time.sleep(1)
+            print('You begin to wonder the use the strange alien has for the rock...')
+            time.sleep(1)
+            print('He dissapeared?')
+            time.sleep(1)
+            print('...')
+            time.sleep(1)
+            mercury()
+        else:
+            print('')
+            print('you question how you can understand him then walk away...')
+            time.sleep(1)
+            mercury()
+    if direction == 'E' or direction == 'EAST':
+        print('')
+        print('You have found a crater!')
+        time.sleep(1)
+        print('You inspect the crater wasting hours of your time...')
+        time.sleep(1)
+        mercury()
+    if direction == 'S' or direction == 'SOUTH':
+        print('')
+        print('You stumble upon a deceased vintage astronaut.')
+        time.sleep(1)
+        print('He appears to have been clutching a shiny space rock in his final moments.')
+        time.sleep(1)
+        if spoken == True:
+            print('')
+            print('You snatch the shiny space rock from the corpse and move on mearily about your day.')
+            item = True
+            time.sleep(1)
+            mercury()
+        else:
+            print('You move on, No need for a shiny space rock anyways...')
+            time.sleep(1)
+            mercury()
+    if direction == 'W' or direction == 'WEST':
+        if comp == True:
+            print('')
+            print('You have stumbled upon another more salvagble ship however it will only last for one use.')
+            choice = input('Return home? (Y/N)')
+            choice = choice.upper()
+            if choice == 'Y' or choice == 'YES':
+                print('')
+                print('Well done you have succesfully returned to earth.')
+                time.sleep(1)
+                print('However its been 50 years since you have been gone...')
+                time.sleep(1)
+                print('After landing you are picked up by the IRS.')
+                time.sleep(1)
+                print('You live out the rest of your life in prison due to unpaid taxes...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+            elif choice == 'N' or choice == 'NO':
+                print('')
+                print('You decide one near death experience isnt enough and decide to set out for the closest planet.')
+                time.sleep(1)
+                print('However you must of miscalculated the amount of fuel left in the ship...')
+                time.sleep(1)
+                print('You are stranded in deep space...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+        else:
+            print('')
+            print('You find nothing of use...')
+            time.sleep(1)
+            mercury()
+
+def venus():
+    global spoken
+    global item
+    global comp
+    print('')
+    print('You have Crash Landed on venus...')
+    time.sleep(1)
+    print('You have to find components to fix your ship!')
+    time.sleep(1)
+    direction = input('What direction shall you head? (N/E/S/W)')
+    direction = direction.upper()
+    if direction == 'N' or direction == 'North':
+        print('')
+        print('You have found a strange alien!')
+        time.sleep(1)
+        print('')
+        print('He wants to? trade...')
+        time.sleep(1)
+        print('')
+        print('1 shiny space rock for ship components.')
+        time.sleep(1)
+        spoken = True
+        if item == True:
+            print('')
+            print('You have traded one shiny space rock for ship components!')
+            comp = True
+            time.sleep(1)
+            print('You begin to wonder the use the strange alien has for the rock...')
+            time.sleep(1)
+            print('He dissapeared?')
+            time.sleep(1)
+            print('...')
+            time.sleep(1)
+            venus()
+        else:
+            print('')
+            print('you question how you can understand him then walk away...')
+            time.sleep(1)
+            venus()
+    if direction == 'E' or direction == 'EAST':
+        print('')
+        print('You have found a crater!')
+        time.sleep(1)
+        print('You inspect the crater wasting hours of your time...')
+        time.sleep(1)
+        venus()
+    if direction == 'S' or direction == 'SOUTH':
+        print('')
+        print('You stumble upon a deceased vintage astronaut.')
+        time.sleep(1)
+        print('He appears to have been clutching a shiny space rock in his final moments.')
+        time.sleep(1)
+        if spoken == True:
+            print('')
+            print('You snatch the shiny space rock from the corpse and move on mearily about your day.')
+            item = True
+            time.sleep(1)
+            venus()
+        else:
+            print('You move on, No need for a shiny space rock anyways...')
+            time.sleep(1)
+            venus()
+    if direction == 'W' or direction == 'WEST':
+        if comp == True:
+            print('')
+            print('You have stumbled upon another more salvagble ship however it will only last for one use.')
+            choice = input('Return home? (Y/N)')
+            choice = choice.upper()
+            if choice == 'Y' or choice == 'YES':
+                print('')
+                print('Well done you have succesfully returned to earth.')
+                time.sleep(1)
+                print('However its been 50 years since you have been gone...')
+                time.sleep(1)
+                print('After landing you are picked up by the IRS.')
+                time.sleep(1)
+                print('You live out the rest of your life in prison due to unpaid taxes...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+            elif choice == 'N' or choice == 'NO':
+                print('')
+                print('You decide one near death experience isnt enough and decide to set out for the closest planet.')
+                time.sleep(1)
+                print('However you must of miscalculated the amount of fuel left in the ship...')
+                time.sleep(1)
+                print('You are stranded in deep space...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+        else:
+            print('')
+            print('You find nothing of use...')
+            time.sleep(1)
+            venus()
+
+def mars():
+    global spoken
+    global item
+    global comp
+    print('')
+    print('You have Crash Landed on mars...')
+    time.sleep(1)
+    print('You have to find components to fix your ship!')
+    time.sleep(1)
+    direction = input('What direction shall you head? (N/E/S/W)')
+    direction = direction.upper()
+    if direction == 'N' or direction == 'North':
+        print('')
+        print('You have found a strange alien!')
+        time.sleep(1)
+        print('')
+        print('He wants to? trade...')
+        time.sleep(1)
+        print('')
+        print('1 shiny space rock for ship components.')
+        time.sleep(1)
+        spoken = True
+        if item == True:
+            print('')
+            print('You have traded one shiny space rock for ship components!')
+            comp = True
+            time.sleep(1)
+            print('You begin to wonder the use the strange alien has for the rock...')
+            time.sleep(1)
+            print('He dissapeared?')
+            time.sleep(1)
+            print('...')
+            time.sleep(1)
+            mars()
+        else:
+            print('')
+            print('you question how you can understand him then walk away...')
+            time.sleep(1)
+            mars()
+    if direction == 'E' or direction == 'EAST':
+        print('')
+        print('You have found a crater!')
+        time.sleep(1)
+        print('You inspect the crater wasting hours of your time...')
+        time.sleep(1)
+        mars()
+    if direction == 'S' or direction == 'SOUTH':
+        print('')
+        print('You stumble upon a deceased vintage astronaut.')
+        time.sleep(1)
+        print('He appears to have been clutching a shiny space rock in his final moments.')
+        time.sleep(1)
+        if spoken == True:
+            print('')
+            print('You snatch the shiny space rock from the corpse and move on mearily about your day.')
+            item = True
+            time.sleep(1)
+            mars()
+        else:
+            print('You move on, No need for a shiny space rock anyways...')
+            time.sleep(1)
+            mars()
+    if direction == 'W' or direction == 'WEST':
+        if comp == True:
+            print('')
+            print('You have stumbled upon another more salvagble ship however it will only last for one use.')
+            choice = input('Return home? (Y/N)')
+            choice = choice.upper()
+            if choice == 'Y' or choice == 'YES':
+                print('')
+                print('Well done you have succesfully returned to earth.')
+                time.sleep(1)
+                print('However its been 50 years since you have been gone...')
+                time.sleep(1)
+                print('After landing you are picked up by the IRS.')
+                time.sleep(1)
+                print('You live out the rest of your life in prison due to unpaid taxes...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+            elif choice == 'N' or choice == 'NO':
+                print('')
+                print('You decide one near death experience isnt enough and decide to set out for the closest planet.')
+                time.sleep(1)
+                print('However you must of miscalculated the amount of fuel left in the ship...')
+                time.sleep(1)
+                print('You are stranded in deep space...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+        else:
+            print('')
+            print('You find nothing of use...')
+            time.sleep(1)
+            mars()
+
+def jupiter():
+    global spoken
+    global item
+    global comp
+    print('')
+    print('You have Crash Landed on jupiter...')
+    time.sleep(1)
+    print('You have to find components to fix your ship!')
+    time.sleep(1)
+    direction = input('What direction shall you head? (N/E/S/W)')
+    direction = direction.upper()
+    if direction == 'N' or direction == 'North':
+        print('')
+        print('You have found a strange alien!')
+        time.sleep(1)
+        print('')
+        print('He wants to? trade...')
+        time.sleep(1)
+        print('')
+        print('1 shiny space rock for ship components.')
+        time.sleep(1)
+        spoken = True
+        if item == True:
+            print('')
+            print('You have traded one shiny space rock for ship components!')
+            comp = True
+            time.sleep(1)
+            print('You begin to wonder the use the strange alien has for the rock...')
+            time.sleep(1)
+            print('He dissapeared?')
+            time.sleep(1)
+            print('...')
+            time.sleep(1)
+            jupiter()
+        else:
+            print('')
+            print('you question how you can understand him then walk away...')
+            time.sleep(1)
+            jupiter()
+    if direction == 'E' or direction == 'EAST':
+        print('')
+        print('You have found a crater!')
+        time.sleep(1)
+        print('You inspect the crater wasting hours of your time...')
+        time.sleep(1)
+        jupiter()
+    if direction == 'S' or direction == 'SOUTH':
+        print('')
+        print('You stumble upon a deceased vintage astronaut.')
+        time.sleep(1)
+        print('He appears to have been clutching a shiny space rock in his final moments.')
+        time.sleep(1)
+        if spoken == True:
+            print('')
+            print('You snatch the shiny space rock from the corpse and move on mearily about your day.')
+            item = True
+            time.sleep(1)
+            jupiter()
+        else:
+            print('You move on, No need for a shiny space rock anyways...')
+            time.sleep(1)
+            jupiter()
+    if direction == 'W' or direction == 'WEST':
+        if comp == True:
+            print('')
+            print('You have stumbled upon another more salvagble ship however it will only last for one use.')
+            choice = input('Return home? (Y/N)')
+            choice = choice.upper()
+            if choice == 'Y' or choice == 'YES':
+                print('')
+                print('Well done you have succesfully returned to earth.')
+                time.sleep(1)
+                print('However its been 50 years since you have been gone...')
+                time.sleep(1)
+                print('After landing you are picked up by the IRS.')
+                time.sleep(1)
+                print('You live out the rest of your life in prison due to unpaid taxes...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+            elif choice == 'N' or choice == 'NO':
+                print('')
+                print('You decide one near death experience isnt enough and decide to set out for the closest planet.')
+                time.sleep(1)
+                print('However you must of miscalculated the amount of fuel left in the ship...')
+                time.sleep(1)
+                print('You are stranded in deep space...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+        else:
+            print('')
+            print('You find nothing of use...')
+            time.sleep(1)
+            jupiter()
+
+def neptune():
+    global spoken
+    global item
+    global comp
+    print('')
+    print('You have Crash Landed on neptune...')
+    time.sleep(1)
+    print('You have to find components to fix your ship!')
+    time.sleep(1)
+    direction = input('What direction shall you head? (N/E/S/W)')
+    direction = direction.upper()
+    if direction == 'N' or direction == 'North':
+        print('')
+        print('You have found a strange alien!')
+        time.sleep(1)
+        print('')
+        print('He wants to? trade...')
+        time.sleep(1)
+        print('')
+        print('1 shiny space rock for ship components.')
+        time.sleep(1)
+        spoken = True
+        if item == True:
+            print('')
+            print('You have traded one shiny space rock for ship components!')
+            comp = True
+            time.sleep(1)
+            print('You begin to wonder the use the strange alien has for the rock...')
+            time.sleep(1)
+            print('He dissapeared?')
+            time.sleep(1)
+            print('...')
+            time.sleep(1)
+            neptune()
+        else:
+            print('')
+            print('you question how you can understand him then walk away...')
+            time.sleep(1)
+            neptune()
+    if direction == 'E' or direction == 'EAST':
+        print('')
+        print('You have found a crater!')
+        time.sleep(1)
+        print('You inspect the crater wasting hours of your time...')
+        time.sleep(1)
+        neptune()
+    if direction == 'S' or direction == 'SOUTH':
+        print('')
+        print('You stumble upon a deceased vintage astronaut.')
+        time.sleep(1)
+        print('He appears to have been clutching a shiny space rock in his final moments.')
+        time.sleep(1)
+        if spoken == True:
+            print('')
+            print('You snatch the shiny space rock from the corpse and move on mearily about your day.')
+            item = True
+            time.sleep(1)
+            neptune()
+        else:
+            print('You move on, No need for a shiny space rock anyways...')
+            time.sleep(1)
+            neptune()
+    if direction == 'W' or direction == 'WEST':
+        if comp == True:
+            print('')
+            print('You have stumbled upon another more salvagble ship however it will only last for one use.')
+            choice = input('Return home? (Y/N)')
+            choice = choice.upper()
+            if choice == 'Y' or choice == 'YES':
+                print('')
+                print('Well done you have succesfully returned to earth.')
+                time.sleep(1)
+                print('However its been 50 years since you have been gone...')
+                time.sleep(1)
+                print('After landing you are picked up by the IRS.')
+                time.sleep(1)
+                print('You live out the rest of your life in prison due to unpaid taxes...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+            elif choice == 'N' or choice == 'NO':
+                print('')
+                print('You decide one near death experience isnt enough and decide to set out for the closest planet.')
+                time.sleep(1)
+                print('However you must of miscalculated the amount of fuel left in the ship...')
+                time.sleep(1)
+                print('You are stranded in deep space...')
+                time.sleep(1)
+                print('You Beat the game! Congratualtions!')
+                sys.exit
+        else:
+            print('')
+            print('You find nothing of use...')
+            time.sleep(1)
+            neptune()
+
+            
+##Start Of Program
+option = start()
+game1(option)
